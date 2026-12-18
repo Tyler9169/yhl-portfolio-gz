@@ -1,0 +1,8 @@
+body[data-account="intuition"] .account-hero{height:auto;min-height:calc(100svh - 220px);padding-bottom:40px}
+body[data-account="intuition"] .case-block{align-items:start}
+body[data-account="intuition"] .case-main>h3{font-size:clamp(30px,3vw,44px);line-height:1.2}
+body[data-account="intuition"] .process-cover img{aspect-ratio:16/9;object-fit:contain;background:#171712}
+body[data-account="intuition"] .process-table-wrap{max-width:100%;overflow-x:auto}
+body[data-account="intuition"] table{min-width:660px;width:100%}
+body[data-account="intuition"] td:nth-child(3){min-width:280px}
+body[data-account="intuition"] .process-review a{overflow-wrap:anywhere}

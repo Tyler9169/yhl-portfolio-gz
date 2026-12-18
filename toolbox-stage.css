@@ -1,0 +1,188 @@
+/* =====================================================================
+   Toolbox stage — switchable tool index (left) + real-UI preview stage (right).
+   Scoped to #work only. No JavaScript: four hidden radios drive selection, so
+   the switcher keeps native arrow-key navigation and works without script.
+   Selection state: #tool-sel-N:checked ~ (rail labels, stage frames, captions).
+   Timing per transitions.dev 16-tabs-sliding: 250ms / cubic-bezier(.22,1,.36,1),
+   shortened to 160-260ms for this section. prefers-reduced-motion: static.
+   ===================================================================== */
+
+#work .tool-board{display:grid;grid-template-columns:minmax(240px,27%) minmax(0,1fr);gap:32px;flex:1;min-height:0;width:100%;max-width:1180px;margin:0 auto;align-items:stretch}
+#work .tool-sel{position:absolute;width:1px;height:1px;margin:-1px;opacity:0;pointer-events:none}
+
+/* ---- left rail: the four tool entries (same hrefs as before, links live in
+   the caption that is synced to the preview) ---- */
+#work .tool-rail{display:flex;flex-direction:column;justify-content:center;gap:10px;min-height:0}
+#work .tool-item{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:12px;padding:15px 16px;background:transparent;border:1px solid #ffffff10;border-radius:6px;cursor:pointer;transition:background 150ms ease,border-color 150ms ease,transform 150ms ease}
+#work .tool-item:hover{background:#202223;border-color:#ffffff2a;transform:translateX(2px)}
+#work .tool-item-no{font-family:Jakarta,sans-serif;font-size:11.5px;letter-spacing:.06em;color:#8f968b;transition:color 150ms ease}
+#work .tool-item-name{font-size:16px;font-weight:500;color:#cfd3c7;line-height:1.3;transition:color 150ms ease}
+#work .tool-item-kind{font-size:10.5px;letter-spacing:.04em;color:#79816f;white-space:nowrap}
+#work .tool-item-arrow{font-size:13px;color:transparent;transition:color 150ms ease,transform 150ms ease}
+#work .tool-item:hover .tool-item-arrow{color:#8f968b;transform:translateX(2px)}
+
+/* checked item: highlighted, matches the stage */
+#tool-sel-1:checked ~ .tool-rail .tool-item:nth-child(1),
+#tool-sel-2:checked ~ .tool-rail .tool-item:nth-child(2),
+#tool-sel-3:checked ~ .tool-rail .tool-item:nth-child(3),
+#tool-sel-4:checked ~ .tool-rail .tool-item:nth-child(4){background:#202223;border-color:#454f3b}
+#tool-sel-1:checked ~ .tool-rail .tool-item:nth-child(1) .tool-item-no,
+#tool-sel-2:checked ~ .tool-rail .tool-item:nth-child(2) .tool-item-no,
+#tool-sel-3:checked ~ .tool-rail .tool-item:nth-child(3) .tool-item-no,
+#tool-sel-4:checked ~ .tool-rail .tool-item:nth-child(4) .tool-item-no{color:#d2ec87}
+#tool-sel-1:checked ~ .tool-rail .tool-item:nth-child(1) .tool-item-name,
+#tool-sel-2:checked ~ .tool-rail .tool-item:nth-child(2) .tool-item-name,
+#tool-sel-3:checked ~ .tool-rail .tool-item:nth-child(3) .tool-item-name,
+#tool-sel-4:checked ~ .tool-rail .tool-item:nth-child(4) .tool-item-name{color:#eef0e4}
+#tool-sel-1:checked ~ .tool-rail .tool-item:nth-child(1) .tool-item-arrow,
+#tool-sel-2:checked ~ .tool-rail .tool-item:nth-child(2) .tool-item-arrow,
+#tool-sel-3:checked ~ .tool-rail .tool-item:nth-child(3) .tool-item-arrow,
+#tool-sel-4:checked ~ .tool-rail .tool-item:nth-child(4) .tool-item-arrow{color:#d2ec87}
+
+/* keyboard: ring the label whose radio has focus (radios stay focusable) */
+#tool-sel-1:focus-visible ~ .tool-rail .tool-item:nth-child(1),
+#tool-sel-2:focus-visible ~ .tool-rail .tool-item:nth-child(2),
+#tool-sel-3:focus-visible ~ .tool-rail .tool-item:nth-child(3),
+#tool-sel-4:focus-visible ~ .tool-rail .tool-item:nth-child(4){outline:2px solid #d2ec87;outline-offset:2px}
+
+/* ---- right stage: real UI screenshots, one visible at a time.
+   Depth borrowed from the Azzuu front/back archive-box layering and the
+   Tubik "product on a pedestal" still: a darker plate sits offset behind
+   the panel so the preview reads as the front layer of the section. ---- */
+#work .tool-stage{display:flex;flex-direction:column;min-height:0;background:#1c1f20;border:1px solid #ffffff16;border-radius:8px;overflow:hidden;box-shadow:12px 12px 0 0 #121415}
+#work .tool-stage-viewport{position:relative;flex:1;min-height:0;background:#161819}
+#work .tool-frame{position:absolute;inset:0;margin:0;opacity:0;transform:scale(1.012);transition:opacity 200ms ease,transform 260ms cubic-bezier(.22,1,.36,1)}
+#work .tool-frame img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center}
+#tool-sel-1:checked ~ .tool-stage .tool-frame-1,
+#tool-sel-2:checked ~ .tool-stage .tool-frame-2,
+#tool-sel-3:checked ~ .tool-stage .tool-frame-3,
+#tool-sel-4:checked ~ .tool-stage .tool-frame-4{opacity:1;transform:none}
+
+/* ---- caption bar: current tool name, description, counter and open entry,
+   all synced to the preview ---- */
+#work .tool-caption-row{display:grid;border-top:1px solid #ffffff12}
+#work .tool-caption{grid-area:1/1;display:flex;align-items:center;gap:16px;padding:13px 16px;opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity 160ms ease,transform 220ms cubic-bezier(.22,1,.36,1),visibility 0s 220ms}
+#tool-sel-1:checked ~ .tool-stage .tool-caption-1,
+#tool-sel-2:checked ~ .tool-stage .tool-caption-2,
+#tool-sel-3:checked ~ .tool-stage .tool-caption-3,
+#tool-sel-4:checked ~ .tool-stage .tool-caption-4{opacity:1;visibility:visible;transform:none;transition:opacity 200ms ease,transform 260ms cubic-bezier(.22,1,.36,1)}
+#work .tool-caption-text{flex:1;min-width:0}
+#work .tool-caption h3{margin:0;font-size:16px;font-weight:500;line-height:1.35;color:#eef0e4}
+#work .tool-caption p{margin:2px 0 0;font-size:12.5px;line-height:1.5;color:#9aa196}
+#work .tool-count{font-family:Jakarta,sans-serif;font-size:10.5px;letter-spacing:.06em;color:#79816f;white-space:nowrap}
+#work .tool-open{flex-shrink:0;font-size:12.5px;line-height:1;color:#cfd8c0;text-decoration:none;border:1px solid #ffffff2a;border-radius:4px;padding:8px 13px;white-space:nowrap;transition:border-color 150ms ease,color 150ms ease,background 150ms ease}
+#work .tool-open:hover,#work .tool-open:focus-visible{border-color:#d2ec87;color:#e4f0c8;background:#242922}
+#work .tool-open:focus-visible{outline:2px solid #d2ec87;outline-offset:2px}
+
+/* ---- narrow desktop ---- */
+@media(max-width:1000px){
+ #work .tool-board{grid-template-columns:minmax(210px,30%) minmax(0,1fr);gap:22px}
+ #work .tool-stage{box-shadow:8px 8px 0 0 #121415}
+ #work .tool-item{padding:12px 13px}
+ #work .tool-item-name{font-size:14.5px}
+}
+
+/* ---- mobile: stage first, index below as a 2x2 grid ---- */
+@media(max-width:700px){
+ #work .tool-board{display:flex;flex-direction:column;gap:18px}
+ #work .tool-stage{order:-1;box-shadow:none}
+ #work .tool-stage-viewport{flex:none;aspect-ratio:16/10}
+ #work .tool-rail{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+ #work .tool-item{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"no name" "no kind";row-gap:1px;padding:10px 12px}
+ #work .tool-item-no{grid-area:no;align-self:start}
+ #work .tool-item-name{grid-area:name;font-size:14px}
+ #work .tool-item-kind{grid-area:kind;font-size:10px}
+ #work .tool-item-arrow{display:none}
+ #work .tool-caption{flex-wrap:wrap;gap:8px 12px;padding:11px 13px}
+ #work .tool-open{margin-left:auto}
+}
+
+/* ---- reduced motion: everything switches instantly ---- */
+@media(prefers-reduced-motion:reduce){
+ #work .tool-item,#work .tool-item-no,#work .tool-item-name,#work .tool-item-arrow,
+ #work .tool-frame,#work .tool-caption{transition:none;transform:none}
+}
+
+/* ===== stage-3: four content-work tools + local-only marker ===== */
+#work .tool-open.tool-private{border-style:dashed;border-color:#ffffff1c;color:#98a08c;cursor:default}
+#work .tool-open.tool-private:hover{border-color:#ffffff1c;color:#98a08c;background:transparent}
+
+/* =====================================================================
+   stage-4: archive-box covers (reference: Azzuu chapter file boxes).
+   Four standing covers with tab, spine and bottom thickness; no screenshots,
+   no iframes. Whole box is one link (or the local-tool button). Offsets are
+   vertical only so names never overlap. Lift per transitions.dev token.
+   ===================================================================== */
+#work .file-board{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0;width:100%;max-width:1180px;margin:0 auto}
+#work .file-boxes{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(18px,2.4vw,30px);align-items:start;padding:30px 0 46px}
+#work .file-box{--dy:0px;--bg:#e9e2cf;--ink:#25271f;--muted:#7b7460;--spine:#cfc4a8;--edge:#d6ccb0;position:relative;display:block;margin-top:var(--dy);padding:0;background:none;border:0;font:inherit;color:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform 180ms cubic-bezier(.22,1,.36,1)}
+#work .file-box:hover{transform:translateY(-7px)}
+#work .file-box:focus-visible{outline:2px solid #d2ec87;outline-offset:6px;border-radius:4px}
+#work .fb-tab{display:inline-flex;align-items:center;margin-left:16px;padding:5px 16px 4px;background:var(--bg);border:1px solid var(--edge);border-bottom:0;border-radius:6px 6px 0 0;font-family:Jakarta,sans-serif;font-size:10px;letter-spacing:.16em;color:var(--muted)}
+#work .fb-face{position:relative;display:flex;flex-direction:column;aspect-ratio:3/4.1;padding:16px 16px 13px;background:var(--bg);border:1px solid var(--edge);border-radius:3px 9px 9px 3px;box-shadow:0 16px 30px -20px #000d}
+#work .fb-face::before{content:"";position:absolute;left:-6px;top:9px;bottom:12px;width:6px;background:var(--spine);border-radius:3px 0 0 3px;z-index:-1}
+#work .fb-face::after{content:"";position:absolute;left:6px;right:-4px;bottom:-8px;height:8px;background:var(--spine);border-radius:0 0 7px 3px;z-index:-1}
+#work .fb-archive{font-family:Jakarta,sans-serif;font-size:9.5px;letter-spacing:.18em;color:var(--muted)}
+#work .fb-glyph{width:46px;height:46px;margin:20px 0 4px;stroke:var(--ink);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#work .fb-glyph .fill{fill:var(--ink);stroke:none}
+#work .fb-glyph .dash{stroke-dasharray:3 3.2}
+#work .fb-glyph .thin{stroke-width:1.1;opacity:.75}
+#work .fb-glyph .thick{stroke-width:2.6}
+#work .fb-no{font-family:Anton,"Arial Narrow",sans-serif;font-weight:400;font-size:clamp(44px,4.6vw,66px);line-height:1;letter-spacing:.02em;color:var(--ink)}
+#work .fb-name{margin-top:auto;font-size:clamp(16px,1.5vw,19px);font-weight:600;letter-spacing:.02em;line-height:1.35;color:var(--ink)}
+#work .fb-foot{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding-top:10px;border-top:1px solid var(--edge)}
+#work .fb-foot em{font-style:normal;font-family:Jakarta,sans-serif;font-size:9px;letter-spacing:.2em;color:var(--muted)}
+#work .fb-foot i{font-style:normal;font-size:13px;line-height:1;color:var(--muted)}
+#work .fb-moss{--bg:#5d6c50;--ink:#eef0e0;--muted:#c6cfb4;--spine:#46543b;--edge:#6e7d5f}
+#work .fb-lilac{--bg:#c9bee3;--ink:#2b2734;--muted:#5f5872;--spine:#a99ac9;--edge:#b3a6d0}
+#work .fb-charcoal{--bg:#2e332c;--ink:#e7e9db;--muted:#9ba48f;--spine:#1f241d;--edge:#4a523f}
+#work .file-boxes .file-box:nth-child(1){--dy:0px}
+#work .file-boxes .file-box:nth-child(2){--dy:24px}
+#work .file-boxes .file-box:nth-child(3){--dy:8px}
+#work .file-boxes .file-box:nth-child(4){--dy:34px}
+#work .toolbox-local-note{max-width:620px;margin:6px auto 0;padding:12px 18px;border:1px dashed #ffffff2e;border-radius:8px;font-size:13px;line-height:1.75;color:#c9d1bd}
+@media(max-width:1000px){
+ #work .file-boxes{gap:16px}
+ #work .fb-name{font-size:15.5px}
+ #work .fb-no{font-size:44px}
+}
+@media(max-width:700px){
+ #work .file-board{justify-content:flex-start}
+ #work .file-boxes{grid-template-columns:1fr 1fr;gap:16px 14px;padding:18px 0 10px}
+ #work .file-boxes .file-box:nth-child(2),#work .file-boxes .file-box:nth-child(4){--dy:12px}
+ #work .file-boxes .file-box:nth-child(3){--dy:0px}
+ #work .fb-face{aspect-ratio:3/3.7;padding:12px 12px 10px}
+ #work .fb-tab{margin-left:10px;padding:4px 11px 3px;font-size:9px}
+ #work .fb-glyph{width:36px;height:36px;margin:12px 0 2px}
+ #work .fb-no{font-size:38px}
+ #work .fb-name{font-size:14.5px}
+ #work .fb-foot{margin-top:8px;padding-top:8px}
+ #work .toolbox-local-note{margin-top:14px;font-size:12.5px}
+}
+@media(prefers-reduced-motion:reduce){
+ #work .file-box{transition:none}
+ #work .file-box:hover{transform:none}
+}
+/* stage-5: layered folders, each with a tool-specific paper insert. */
+#work .file-boxes{gap:clamp(18px,2.6vw,38px);padding:34px 0 34px;perspective:1200px}
+#work .file-box{isolation:isolate;text-decoration:none;transition:transform 300ms cubic-bezier(.22,1,.36,1)}
+#work .file-boxes .file-box{--dy:0px}
+#work .file-boxes .file-box:nth-child(even){--dy:18px}
+#work .fb-tab{position:relative;z-index:2;margin-left:0;border-radius:9px 16px 0 0;padding:9px 18px 8px;font-size:11px;letter-spacing:.04em;color:var(--ink);min-width:42%;box-shadow:inset 0 1px 0 #ffffff35}
+#work .fb-face{aspect-ratio:3/3.8;padding:22px 20px 16px;border-radius:0 12px 12px 12px;background:linear-gradient(130deg,#ffffff12,transparent 55%),var(--bg);box-shadow:inset 0 1px 0 #ffffff38,0 22px 28px -22px #000b;overflow:visible}
+#work .fb-face::before{inset:8px -5px -5px 5px;width:auto;background:var(--spine);border:1px solid var(--edge);border-radius:10px;z-index:-1;transform:rotate(1deg)}
+#work .fb-face::after{left:0;right:0;bottom:0;height:32%;border-radius:0 0 12px 12px;background:linear-gradient(180deg,transparent,#00000006);z-index:0;pointer-events:none}
+#work .fb-preview{position:relative;display:block;width:100%;margin:8px 0 28px;aspect-ratio:240/210;color:var(--ink);transition:transform 320ms cubic-bezier(.22,1,.36,1);transform:rotate(-3deg)}
+#work .fb-paper{position:absolute;inset:0;background:color-mix(in srgb,var(--bg) 72%,white);border:1px solid #ffffff40;box-shadow:0 8px 12px -8px #0007;border-radius:4px}
+#work .fb-paper::before{content:"";position:absolute;inset:0;background:inherit;border:inherit;border-radius:inherit;transform:translate(5px,-7px) rotate(5deg);z-index:-1}
+#work .fb-preview svg{position:relative;display:block;width:100%;height:100%;opacity:.9}
+#work .fb-moss .fb-preview{color:#edf2de}.fb-moss .fb-paper{background:#708064!important}
+#work .fb-charcoal .fb-paper{background:#404b3f}
+#work .file-box:hover,#work .file-box:focus-visible{transform:translateY(-9px)}
+#work .file-box:hover .fb-preview,#work .file-box:focus-visible .fb-preview{transform:translateY(-14px) rotate(1deg)}
+#work .fb-name{position:relative;z-index:1;font-size:clamp(17px,1.6vw,23px);letter-spacing:0;line-height:1.35}
+#work .fb-foot{position:relative;z-index:1;margin-top:18px;padding-top:12px}.fb-foot i{transition:transform 200ms ease}
+#work .file-box:hover .fb-foot i{transform:translate(2px,-2px)}
+@media(max-width:1000px){#work .fb-face{padding:16px 14px 13px}#work .fb-preview{margin-bottom:20px}#work .fb-name{font-size:17px}}
+@media(max-width:700px){#work .file-boxes{gap:28px 18px;padding:28px 0}#work .file-boxes .file-box{--dy:0px}#work .fb-tab{padding:7px 10px;font-size:10px}#work .fb-face{aspect-ratio:3/4;padding:13px 11px}#work .fb-preview{margin:8px 0 18px}#work .fb-name{font-size:16px}#work .fb-foot{margin-top:12px}#work .file-box:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){#work .file-box,#work .fb-preview,#work .fb-foot i{transition:none}#work .file-box:hover,#work .file-box:focus-visible,#work .file-box:hover .fb-preview,#work .file-box:focus-visible .fb-preview{transform:none}}

@@ -1,0 +1,58 @@
+ .tall-case figure{width:min(100%,315px);justify-self:center}
+.platform-results{margin:40px 0;border-block:1px solid var(--line);padding:32px 0}
+.platform-results>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.platform-results h3{font:600 clamp(22px,3vw,38px)/1.35 "Songti SC",serif;margin:0 0 28px}
+.platform-results h4{margin:0;font-size:16px}
+.results{font-variant-numeric:tabular-nums;margin:8px 0}
+.results div{display:flex;justify-content:space-between;align-items:baseline;padding:8px 0;gap:8px}
+.results dt{color:var(--muted);font-size:14px}.results dd{margin:0}
+.results div:first-child dd{font-size:clamp(20px,2vw,30px);color:var(--accent)}
+.record-proof li{line-height:1.65;margin:12px 0;overflow-wrap:anywhere}
+.record-proof img{max-height:480px;object-fit:contain}
+.record-proof summary,.record-original{padding:10px 0}
+@media(max-width:820px){.platform-results>div{grid-template-columns:1fr;gap:16px}.platform-results article+article{border-top:1px solid var(--line);padding-top:20px}.record-proof>div{grid-template-columns:1fr}}
+/* Guangzhou portfolio */
+.record-section,.archive-title{--folio:#c7ff00;--sans:"PingFang SC","Microsoft YaHei",sans-serif}
+.record-section h2,#account-panel .archive-title,.record-section .record-item h3{font-family:var(--sans);font-weight:700;letter-spacing:0}
+.record-section .record-numbers dd{font-weight:700;color:var(--folio)}
+.folio-ai{container-type:inline-size;color:#f7f6f2;font:16px/1.6 var(--sans);font-variant-numeric:tabular-nums}
+.folio-ai :is(h2,h3,h4,dl,dt,dd,p,ol,figure){margin:0;padding:0;letter-spacing:0}
+.folio-ai>h2,.folio-ai section>h3,.folio-ai .platform-results>h3{font:700 clamp(22px,4.25cqw,48px)/1.25 var(--sans);margin:0 0 2cqw;color:#f7f6f2}
+.tutorials,.folio-ai .frames{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5cqw}
+.folio-ai article{background:#242424;text-align:center;border:none;padding:0}
+.folio-ai img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain}
+.tutorials article h3{font:700 2.6cqw/1.35 var(--sans);margin:1cqw 0 .3cqw}
+.tutorials article p,.folio-ai figcaption{font:400 1.75cqw/1.5 var(--sans);color:#c8c7c3}
+.tutorials dl{display:grid;grid-template-columns:repeat(3,1fr);padding:1cqw 1.4cqw 2cqw}
+.tutorials dl div,.folio-ai .results div:first-child{display:flex;flex-direction:column-reverse;align-items:center;gap:.35cqw}
+.tutorials dd,.folio-ai .results div:first-child dd{color:var(--folio);font:700 3.6cqw/1.2 Arial,var(--sans)}
+.tutorials dt,.folio-ai .results div:first-child dt{font-size:1.8cqw;color:#eee}
+.folio-ai .platform-results,.folio-ai section{margin:2.5cqw 0 0;border:0;border-top:1px solid #515151;padding:3.4cqw 0 0}
+.folio-ai .platform-results>div,.output-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1cqw}
+.folio-ai .platform-results h4{background:#383838;padding:.9cqw 0;font:700 2cqw/1.4 var(--sans)}
+.folio-ai .results{padding:0 2cqw 1.8cqw}
+.folio-ai .results div:first-child{padding:1.4cqw 0 1cqw}
+.folio-ai .results div:first-child dd{font-size:4.45cqw}
+.folio-ai .results div+div{padding:.65cqw 0;line-height:1.45}
+.folio-ai .results dt{color:#c8c7c3;font-size:1.95cqw}
+.folio-ai .results dd{font-size:2.2cqw;font-weight:700;color:#fff}
+.folio-ai .frames{gap:2cqw}.frames figcaption{padding-top:8px}
+.walk p,.production li{font-size:clamp(16px,1.85cqw,21px);line-height:1.65}
+.walk p{margin:20px 0 8px}.walk b,.walk>a,.production b{color:var(--folio);margin-right:20px}
+.production li{display:grid;grid-template-columns:6% 21% 1fr;margin:2cqw 0}
+.production li strong{font-size:1.1em}
+.output-stats{margin-top:3cqw}
+.output-stats div{padding:1.4cqw 1.8cqw;background:#242424;display:grid;gap:4px}
+.output-stats strong{font-size:3.1cqw;color:var(--folio)}.output-stats span{font-size:1.7cqw;color:#d0d0cd}
+@container(max-width:680px){
+ .folio-ai .tutorials,.folio-ai .platform-results>div,.folio-ai .frames,.output-stats{grid-template-columns:1fr;gap:16px}
+ .folio-ai>h2,.folio-ai .platform-results>h3,.folio-ai section>h3{font-size:clamp(18px,6.25cqw,28px);margin-bottom:16px}
+ .folio-ai .platform-results,.folio-ai section{margin-top:24px;padding-top:24px}
+ .tutorials article h3{font-size:20px;margin-top:12px}.tutorials article p,.folio-ai figcaption,.tutorials dt,.folio-ai .results div:first-child dt{font-size:14px}
+ .tutorials dl{padding:12px 8px 16px}.tutorials dd{font-size:clamp(21px,7cqw,30px)}
+ .folio-ai .platform-results h4{font-size:17px;padding:10px}
+ .folio-ai .results{padding:0 20px 14px}.folio-ai .results div:first-child{padding:12px 0}
+ .folio-ai .results div:first-child dd{font-size:36px}.folio-ai .results dt,.folio-ai .results dd{font-size:16px}
+ .production li{grid-template-columns:36px auto;row-gap:6px;margin:16px 0}.production li span{grid-column:1/-1}
+ .output-stats div{padding:12px 16px}.output-stats strong{font-size:24px}.output-stats span{font-size:14px}
+}

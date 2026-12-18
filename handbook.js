@@ -1,0 +1,1 @@
+(()=>{const button=document.querySelector('[data-copy-wechat]');const status=document.querySelector('#copy-status');button?.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('alpha-deadpool');status.textContent='微信号已复制';}catch{status.textContent='可以手动复制微信号 alpha-deadpool';}});})();

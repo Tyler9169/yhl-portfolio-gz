@@ -1,0 +1,93 @@
+@font-face{font-family:Anton;src:url("assets/fonts/anton-regular.ttf") format("truetype");font-weight:400;font-style:normal;font-display:swap}
+/* Quiet hero typography; the portrait and existing scene remain intact. */
+:root {
+  --panel-open-dur: 400ms;
+  --panel-close-dur: 350ms;
+  --panel-translate-y: 100px;
+  --panel-blur: 2px;
+  --panel-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.t-panel-slide {
+  transform: translateY(var(--panel-translate-y));
+  opacity: 0;
+  filter: blur(var(--panel-blur));
+  pointer-events: none;
+  transition:
+    transform var(--panel-close-dur) var(--panel-ease),
+    opacity   var(--panel-close-dur) var(--panel-ease),
+    filter    var(--panel-close-dur) var(--panel-ease);
+  will-change: transform, opacity, filter;
+}
+.t-panel-slide[data-open="true"] {
+  transform: translateY(0);
+  opacity: 1;
+  filter: blur(0);
+  pointer-events: auto;
+  transition:
+    transform var(--panel-open-dur) var(--panel-ease),
+    opacity   var(--panel-open-dur) var(--panel-ease),
+    filter    var(--panel-open-dur) var(--panel-ease);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .t-panel-slide { transition: none !important; }
+}
+
+.desktop-home .mast{position:fixed;top:0;left:0;width:100%;height:72px;padding:0 6%;box-sizing:border-box;z-index:30;border:0;border-bottom:1px solid #ffffff18;background:#080909ed;align-items:center;gap:24px;--panel-translate-y:-18px;--panel-blur:0px}
+.desktop-home .mast .brand span{font-family:Jakarta,Local,sans-serif;font-size:26px;font-weight:800;letter-spacing:-.06em;color:#f0f0ea}
+.desktop-home .mast nav{gap:32px;font-size:13px}
+.desktop-home .mast nav a{padding:12px 0;position:relative}
+.desktop-home .mast nav a[aria-current=page]::after{content:"";position:absolute;left:0;right:0;bottom:5px;height:2px;background:#d2ec87}
+.desktop-home .hero-type{top:9svh;left:11%;right:11%;display:block;font-family:Anton,"Arial Narrow",sans-serif;font-size:clamp(76px,min(12.6vw,27svh),220px);font-weight:400;line-height:1;letter-spacing:-.025em;white-space:nowrap;text-align:center}
+.desktop-home .hero-type>span:first-child{display:block;width:100%;justify-self:stretch}
+.desktop-home .home-introduction{left:11%;top:56svh;bottom:auto;max-width:28%;z-index:3}
+.home-introduction h2{font-family:Jakarta,sans-serif;font-size:clamp(34px,3.2vw,48px);font-weight:600;letter-spacing:-.04em;margin:0 0 16px;line-height:1.2}
+.home-introduction h2 span{font-family:Jakarta,sans-serif;color:#eeeee7;margin-left:0;font-weight:600}
+.desktop-home .home-introduction .intro-practice{font-family:Jakarta,sans-serif;font-size:clamp(15px,1.2vw,18px);line-height:1.7;margin:0;color:#b8bcb5}
+@media(max-width:700px){
+ .desktop-home .mast{height:64px;padding:0 6%;gap:16px}
+ .desktop-home .mast .brand span{font-size:23px}
+ .desktop-home .mast nav{gap:14px;font-size:11px}
+ .desktop-home .hero-type{top:12svh;left:6%;right:6%;font-size:13.6vw;letter-spacing:-.025em}
+ .desktop-home .home-introduction{top:auto;left:8%;bottom:9svh;max-width:84%;padding:12px 16px 12px 0;background:linear-gradient(90deg,#080909dd,#08090900)}
+ .home-introduction h2{font-size:32px;margin:0 0 12px}
+ .desktop-home .home-introduction .intro-practice{font-size:14px}
+}
+
+/* Name and introduction follow the reference as one compact block. */
+.home-introduction h2,.home-introduction h2 span{font-family:Anton,"Arial Narrow",sans-serif;font-size:clamp(44px,4.6vw,68px);font-weight:400;letter-spacing:0;line-height:1}
+.home-introduction h2{margin:0 0 20px}
+.desktop-home .home-introduction .intro-practice{font-family:Jakarta,Local,sans-serif;font-size:clamp(15px,1.25vw,18px);line-height:1.8;color:#b8bcb5}
+@media(max-width:700px){.home-introduction h2,.home-introduction h2 span{font-size:42px}.home-introduction h2{margin-bottom:12px}.desktop-home .home-introduction .intro-practice{font-size:14px}}
+
+/* Independent YHL title treatment: oblique letterpress with a single settling reveal. */
+.desktop-home .hero-type{top:8svh;left:10%;right:10%;font-size:clamp(70px,min(12.4vw,26svh),220px);overflow:visible}
+.hero-title-replay{display:flex;align-items:baseline;justify-content:center;width:100%;padding:0;border:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;line-height:1;transform:skewX(-7deg);text-shadow:1px 1px 0 #6c7168,2px 2px 0 #555b50,3px 3px 0 #3f4638,4px 4px 0 #30362a,5px 5px 0 #252a20;cursor:pointer}
+.hero-title-replay i{display:inline-block;font-style:normal;transform-origin:50% 100%}
+.hero-title-replay b{display:block;width:.19em;flex-shrink:0}
+.hero-title-replay.is-entering i{animation:yhl-type-settle 850ms cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--letter)*28ms)}
+@keyframes yhl-type-settle{0%{opacity:0;transform:translate3d(-.16em,-.35em,0) scaleY(1.2);filter:blur(3px)}60%{opacity:1;transform:translate3d(.015em,.025em,0) scaleY(.96);filter:blur(0)}100%{opacity:1;transform:none;filter:blur(0)}}
+.desktop-home .home-introduction{left:10%;top:54svh;max-width:31%}
+.home-introduction h2,.home-introduction h2 span{font-size:clamp(44px,4.2vw,62px)}
+.home-introduction h2{margin-bottom:22px}
+.desktop-home .home-introduction .intro-practice{font-size:clamp(15px,1.26vw,19px);line-height:1.95;color:#c2c5bd}
+@media(max-width:700px){
+ .desktop-home .hero-type{top:12svh;left:7%;right:7%;font-size:13.2vw}
+ .hero-title-replay{text-shadow:1px 1px 0 #555b50,2px 2px 0 #30362a}
+ .desktop-home .home-introduction{top:auto;bottom:7svh;left:7%;max-width:90%;padding:20px 24px 12px 0}
+ .home-introduction h2,.home-introduction h2 span{font-size:42px}
+ .home-introduction h2{margin-bottom:14px}
+ .desktop-home .home-introduction .intro-practice{font-size:14px;line-height:1.9}
+}
+@media(prefers-reduced-motion:reduce){.hero-title-replay.is-entering i{animation:none}}
+
+/* Opening is the same hero composition, with particles assembling in place. */
+.desktop-home.intro-running .hero-type,.desktop-home.intro-running .home-introduction{visibility:visible}
+.desktop-home.intro-running .hero-grid{opacity:1}
+.desktop-home .opening-bottom{justify-content:flex-end}
+.desktop-home .opening-bottom button{font-size:12px;padding:7px 13px;color:#aeb2a8;border-color:#ffffff26}
+
+/* Shared left edge for the opening headline and introduction. */
+.desktop-home .hero-type{text-align:left}
+.hero-title-replay{justify-content:flex-start;transform:none}

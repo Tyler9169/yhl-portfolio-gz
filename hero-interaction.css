@@ -1,0 +1,41 @@
+/* Pointer decoration never intercepts links or selection */
+.yhl-cursor{position:fixed;inset:0;pointer-events:none;z-index:100;opacity:0;transition:opacity 160ms}
+/* UA popover styles (fit-content box, margin:auto centring, canvas background,
+   overflow:auto) shrink the full-viewport cursor layer to a clipped 29x29 rect —
+   reset them explicitly. Never set display here: the UA uses display:none to
+   hide the closed popover. The layer itself never receives events. */
+.yhl-cursor[popover]{margin:0;padding:0;border:0;width:100vw;height:100vh;max-width:none;max-height:none;background:transparent;overflow:visible;pointer-events:none;box-sizing:border-box}
+.yhl-cursor.is-visible{opacity:1}
+/* Two thin square outlines only: cream outer frame + low-saturation purple inner frame.
+   No solid centre, no glow, no morph — the drawing never changes shape or brightness.
+   Drawn in a 100-unit box rendered at 26px, so 1px of line = 3.846 units. Registering
+   --yhl-s lets the scale interpolate, and the stroke is divided by the live scale, so
+   the line stays exactly 1px while the box grows to 44px and back. */
+@property --yhl-s{syntax:'<number>';inherits:true;initial-value:1}
+.yhl-layer{position:absolute;left:0;top:0;width:26px;height:26px;margin:-13px;--yhl-s:1;transition:--yhl-s 220ms cubic-bezier(.33,1,.68,1);will-change:transform}
+.yhl-frame{position:absolute;inset:0;width:100%;height:100%;overflow:visible;scale:var(--yhl-s);transform-box:view-box;transform-origin:center;pointer-events:none}
+.yhl-frame polygon{fill:none;stroke-width:calc(3.846 / var(--yhl-s));stroke-linejoin:round}
+.yhl-frame--out polygon{stroke:#f0f3e8;stroke-opacity:.95}
+.yhl-frame--in polygon{stroke:#c6b6f0;stroke-opacity:.82}
+/* 26 -> 44px only over a real target (link, title button, portrait raycast hit);
+   120ms to grow, 220ms back, both easing out of the way rather than bouncing. */
+.yhl-cursor[data-mode=link] .yhl-layer,
+.yhl-cursor[data-mode=title] .yhl-layer,
+.yhl-cursor[data-mode=portrait] .yhl-layer{--yhl-s:1.692;transition-duration:120ms}
+/* Continuous counter-rotation: outer square 1.6s clockwise from 45deg (edge-aligned at
+   rest), inner 1.2s counter-clockwise from 0deg. 45deg apart at any shared instant, so
+   the two frames never line up; rotation lives on the drawing, never on the hit point. */
+.yhl-frame--out{animation:yhl-spin-out 1.6s linear infinite}
+.yhl-frame--in{animation:yhl-spin-in 1.2s linear infinite}
+@keyframes yhl-spin-out{from{rotate:45deg}to{rotate:405deg}}
+@keyframes yhl-spin-in{from{rotate:0deg}to{rotate:-360deg}}
+/* No hidden work while the cursor is faded out; resumes mid-cycle on re-enter. */
+.yhl-cursor:not(.is-visible) .yhl-frame{animation-play-state:paused}
+.hero-title-replay i{translate:0 var(--lift,0px);scale:var(--magnify,1);color:var(--letter-color,inherit);transition:translate 220ms cubic-bezier(.22,1,.36,1),scale 220ms cubic-bezier(.22,1,.36,1),color 220ms}
+/* Hide the system pointer everywhere while the custom frame is live, so scrolling over
+   a new element can never flash the arrow back on top of the frame. */
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){body.has-yhl-cursor,body.has-yhl-cursor *{cursor:none!important}}
+@media(hover:none),(pointer:coarse),(prefers-reduced-motion:reduce){.yhl-cursor{display:none}.hero-title-replay i{translate:none;scale:1}}
+/* Without Popover API support the cursor cannot reach the dialog's top layer;
+   restore the system pointer over open dialogs instead of hiding it. */
+.yhl-no-popover dialog[open]{cursor:auto}

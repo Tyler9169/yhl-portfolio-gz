@@ -1,0 +1,56 @@
+/* The source portfolio defines the palette, typography, main grid and account-specific portraits. */
+.case-links,.record-sources,.case-links a{display:flex;align-items:center;gap:24px}
+.case-links{justify-content:flex-end;border-bottom:1px solid var(--line);padding:0 0 15px;font-size:14px}
+.case-links a:hover,.record-original:hover,.record-sources a:hover,.experience-entry:hover h2{text-decoration:underline;text-underline-offset:.2em}
+.account-strip[hidden]{display:none}
+body[data-native-case="bin"] .case-links [href="bin.html"],body[data-native-case="gaohan"] .case-links [href="gaohan.html"],body[data-native-case="intuition"] .case-links [href="intuition.html"]{color:var(--accent)}
+.record-kicker,.record-note,figcaption,.record-sources{font-size:13px;color:var(--muted)}
+.record-section{margin:36px 0 50px}.record-section>header{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:10px}
+.record-section h2,.archive-title,.experience-entry h2{font-family:"Songti SC","STSong",serif;font-size:clamp(34px,3.7vw,58px);letter-spacing:-.04em;margin:0;line-height:1.15}
+.record-item{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.95fr);gap:clamp(25px,4vw,70px);padding:38px 0 22px;align-items:start;border-top:1px solid var(--line)}
+.record-item figure,.record-proof figure{margin:0}.record-item img,.record-proof img{display:block;width:100%;height:auto}
+.record-item h3{font-family:"Songti SC","STSong",serif;font-size:clamp(25px,2.6vw,41px);line-height:1.23;margin:8px 0}
+.record-item figcaption,.record-proof figcaption{margin-top:6px}.record-kicker{margin:0}.record-original,.record-sources a{color:var(--accent);font-size:14px}
+.record-numbers{display:flex;gap:24px;flex-wrap:wrap;margin:18px 0}.record-numbers dt{color:var(--muted);font-size:12px}.record-numbers dd{margin:0;font-size:clamp(19px,1.8vw,28px);font-variant-numeric:tabular-nums}
+.record-decisions>div{margin:11px 0;display:grid;grid-template-columns:6em 1fr;gap:16px}.record-decisions dt{font-weight:650}.record-decisions dd{margin:0;line-height:1.65;text-wrap:pretty}.record-proof{font-size:14px;color:var(--muted);margin-bottom:14px}.record-proof summary{cursor:pointer}.record-proof>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:25px;padding:17px 0}
+.record-sources{border-top:1px solid var(--line);padding:18px 0;flex-wrap:wrap}.archive-title{border-top:1px solid var(--line);padding:30px 0 15px}
+.experience-list{margin:35px 0}.experience-entry{display:grid;grid-template-columns:.7fr 1.65fr .72fr auto;gap:26px;align-items:center;border-top:1px solid var(--line);padding:23px 0}
+.experience-entry>span{font-size:14px;font-variant-numeric:tabular-nums}.experience-entry small{display:block;color:var(--accent);margin-top:5px}.experience-entry p{margin:8px 0 0;color:var(--muted);max-width:38ch}.experience-entry img{width:100%;height:105px;object-fit:cover}.experience-entry>b{font-weight:400;color:var(--accent);font-size:25px}
+.case-iv{width:100%;display:grid;min-height:380px;align-content:center;justify-items:center;gap:18px}.case-iv .ah-mono{position:static;font-size:clamp(75px,10vw,150px);line-height:1;color:var(--accent);min-height:0}.case-iv>div{display:flex;gap:5px;justify-content:center}.case-iv img{width:45%;height:auto;object-fit:contain}
+@media(max-width:740px){.case-links{justify-content:flex-start;gap:14px}.experience-entry{grid-template-columns:1fr auto;gap:7px}.experience-entry>span{grid-column:1/-1}.experience-entry img{display:none}.record-item{grid-template-columns:1fr}.record-numbers{gap:12px}.record-decisions>div{grid-template-columns:1fr;gap:3px}.case-iv{min-height:200px}}
+.native-case-heading .ah-facts{margin:14px 0;gap:10px}.native-case-heading .ah-facts dd{font-size:21px}.native-case-heading .ah-line{font-size:18px;text-wrap:pretty}
+.archive-shortcut{display:inline-block;border-bottom:1px solid var(--line);padding:7px 0;color:var(--accent);font-size:15px}
+.archive-scope{color:var(--muted);margin-top:4px}
+.chef-photos{display:grid;position:relative;align-self:center;grid-template-columns:1fr .23fr;gap:6px;height:min(470px,57vh)}
+.chef-photos .ah-visual,.chef-photos .chef-fish{margin:0;width:100%;height:100%;min-height:0;overflow:hidden}
+.chef-photos .ah-visual img{width:100%;height:100%;object-fit:cover;object-position:center 25%}
+.chef-fish img{width:100%;height:100%;object-fit:cover;object-position:50% center}
+.dialogue-case{display:grid;grid-template-columns:1fr .9fr;column-gap:5%;padding:30px 0 15px}
+.dialogue-case .ah-copy{align-self:start}.dialogue-facts .ah-facts,.vector-facts .ah-facts{display:flex;flex-direction:row;gap:34px;padding:0;border:0}
+.dialogue-frames{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:8px;margin:25px 0 8px;border-top:1px solid var(--line);padding-top:18px}
+.dialogue-frames figure{margin:0;width:min(41%,425px)}.dialogue-frames .frame-window{display:block}.dialogue-frames img{display:block;width:100%;height:auto}.dialogue-frames figcaption{text-align:right}
+.dialogue-case .archive-shortcut{justify-self:start}
+.vector-case{display:grid;grid-template-columns:.78fr 1.22fr;gap:16px 6%;padding:28px 0 8px}
+.vector-name{display:grid;align-content:center}.vector-name h1{font:900 clamp(80px,10.25vw,150px)/1.02 "Songti SC","STSong",serif;letter-spacing:-.085em;color:var(--ink);margin:8px 0 0}.vector-name h1 span{display:block}
+.vector-evidence{display:flex;flex-direction:column;justify-content:space-between;background:#d9c6a4;color:#24211d;padding:18px}
+.vector-header{display:flex;justify-content:space-between;align-items:baseline}.vector-header b{font:italic 27px Georgia,serif}
+.archive-frames{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-top:32px}
+.archive-frames figure{margin:0}.archive-frames .frame-window{display:grid;align-items:center;position:relative;width:100%;aspect-ratio:1;overflow:hidden;background:#151412}
+.archive-frames img{width:100%;height:auto;display:block}.archive-frames figure:last-child img{position:absolute;width:502%;max-width:none;left:-80%;top:-15%}.archive-frames figcaption{color:#28241e;font-size:13px;margin-top:6px}
+.vector-facts{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:20px;border-bottom:1px solid var(--line);padding:10px 0}
+.vector-facts .ah-line{max-width:22em}
+@media(max-width:760px){.vector-case,.dialogue-case{grid-template-columns:1fr}.vector-name h1 span{display:inline}.vector-facts{flex-wrap:wrap}.chef-photos{min-height:220px;height:240px}.dialogue-frames figure{width:49%}.dialogue-frames{gap:4px}.vector-name h1{font-size:17vw}}
+.chef-fish a{display:block;width:100%;height:100%;overflow:hidden}.chef-fish img{height:140%;object-position:48% top}
+@media(min-width:761px){
+ .chef-photos{grid-template-columns:1fr;grid-template-rows:minmax(0,2.25fr) minmax(0,1fr);height:min(540px,62vh);width:min(100%,460px);justify-self:end}
+ .chef-photos .ah-visual img{object-position:center 31%}
+ .chef-photos .chef-fish{position:relative}
+ .chef-fish img{position:absolute;top:0;height:135%;width:100%;object-fit:cover;object-position:50% 17%}
+}
+.record-item h3{font-size:clamp(25px,2.25vw,36px);text-wrap:balance}
+.record-item h3>span,.record-numbers dt,.record-numbers dd{white-space:nowrap}
+.record-decisions dt{word-break:keep-all}
+@media(min-width:761px){.record-decisions>div{grid-template-columns:8.2em minmax(0,1fr)}}
+.record-text{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}.record-text .record-numbers{margin-top:0}
+.record-ident .record-original{display:inline-block;margin-top:9px}
+@media(max-width:760px){.record-text{grid-template-columns:1fr}}

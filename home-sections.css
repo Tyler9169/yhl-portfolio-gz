@@ -1,0 +1,249 @@
+/* Shared chapter system — dark stage, condensed headings, generous alignment. */
+.desktop-home .webgl-host{top:32svh;left:27%;right:19%;bottom:-8svh}
+@media(max-width:700px){.desktop-home .webgl-host{top:24svh;left:4%;right:-30%;bottom:0}}
+html:has(.desktop-home){overflow-anchor:none}
+.desktop-home .experience-page,.desktop-home .work-stage,.desktop-home .introduction-page{
+ --chapter-ink:#eeeee7;--chapter-muted:#afb2ab;
+ box-sizing:border-box;height:100svh;min-height:640px;padding:104px 8% 46px;
+ background:#181a1b;color:var(--chapter-ink);scroll-margin-top:0;
+ border-top:1px solid #ffffff12;overflow-anchor:none;
+}
+.desktop-home .experience-page,.desktop-home .work-stage{display:flex;flex-direction:column;gap:28px;justify-content:space-between;align-items:stretch}
+.desktop-home .experience-heading,.desktop-home .work-heading{display:flex;justify-content:space-between;align-items:end;gap:28px;margin:0;width:100%;flex-shrink:0}
+.desktop-home .experience-heading h2,.desktop-home .work-heading h2,.introduction-copy h2{
+ font-family:Anton,"Arial Narrow",sans-serif;font-weight:400;font-size:clamp(48px,7.8svh,84px);line-height:1;letter-spacing:-.015em;margin:0;
+}
+.desktop-home .experience-heading>p,.desktop-home .work-heading>p{margin:0 0 3px;color:var(--chapter-muted);font-size:14px;line-height:1.8;text-align:right}
+.experience-layout{display:flex;flex:1;align-items:center;min-height:0}
+.desktop-home .experience-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;height:min(390px,100%);max-height:none;gap:26px;align-items:stretch}
+.desktop-home .experience-card{min-height:0;box-sizing:border-box;border-radius:3px;background:#202223;border:1px solid #ffffff24;padding:clamp(22px,3svh,36px);color:var(--chapter-ink);box-shadow:0 16px 35px #00000014;transform:none}
+.desktop-home .experience-card:hover{border-color:#aeb3a2}
+.desktop-home .experience-identity{gap:14px}
+.desktop-home .experience-identity>img,.desktop-home .experience-identity>.experience-avatar,.desktop-home .experience-monogram{width:64px;height:64px;flex-shrink:0;background:#333832}
+.desktop-home .experience-identity>span:last-child{font-family:Jakarta,sans-serif;font-size:9px;letter-spacing:.04em;color:#a8aca3}
+.desktop-home .experience-card h3{font-size:clamp(25px,2.4vw,36px);font-weight:500;margin:24px 0 12px;line-height:1.25}
+.desktop-home .experience-card p{font-size:14px;line-height:1.7;margin:5px 0;color:#c0c3ba}
+.desktop-home .experience-card .experience-date{font-family:Jakarta,sans-serif;font-size:12px;color:#92998e}
+.desktop-home .experience-card .experience-action{font-size:13px;border-color:#ffffff24;color:#dedfd6;padding-top:18px;margin-top:auto}
+.desktop-home .portal-deck{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px;width:100%;max-width:920px;margin:0 auto;padding:36px 12px 12px;flex:1;min-height:0;align-items:center}
+.desktop-home .portal.archive-trigger{height:min(410px,53svh);min-height:0;align-self:center;background:none;border:0;padding:20px 18px 8px 46px;color:#272c24}
+.desktop-home .toolbox-archive{height:min(360px,46svh)}
+.desktop-home .portal-main.archive-trigger{--box-light:#e7e5dc;--box-face:#d1d2c7;--box-dark:#91988c;--box-side:#b3b8a9}
+.desktop-home .portal-a.archive-trigger{--box-light:#cfdbc0;--box-face:#bac9a7;--box-dark:#76876d;--box-side:#9baa8d}
+.desktop-home .portal-b.archive-trigger{--box-light:#d5d9d2;--box-face:#bbc3b9;--box-dark:#778479;--box-side:#9ca89d}
+.desktop-home .box-front,.desktop-home .box-spine,.desktop-home .box-top,.desktop-home .box-tab{border-color:#ffffff40}
+.desktop-home .box-title{font-size:clamp(28px,2.8vw,42px);margin-top:24px;line-height:1.25}
+.desktop-home .box-label{font-size:13px;line-height:1.8;color:#4b5545}
+.desktop-home .box-meta{font-size:9px}
+.desktop-home .box-bottom{font-size:12px}
+/* Toolbox rows moved to toolbox-stage.css (switchable index + preview stage). */
+.work-title-block{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.toolbox-note{margin:0;font-size:11px;letter-spacing:.05em;color:#8f968b}
+/* Photograph and copy use the two-column composition of the supplied reference. *//* Photograph and copy use the two-column composition of the supplied reference. */
+.desktop-home .introduction-page{display:grid;grid-template-columns:minmax(0,45fr) minmax(0,48fr);gap:6.5%;align-items:stretch}
+.introduction-page figure{height:100%;min-height:0;max-height:600px;margin:0;position:relative;align-self:center}
+.introduction-page figure>img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 44%;border-radius:3px;filter:saturate(.7)}
+.introduction-page figcaption{position:absolute;bottom:20px;left:24px;font-family:Jakarta,sans-serif;font-size:10px;letter-spacing:.08em;color:#fff;text-shadow:0 1px 8px #000}
+.introduction-copy{min-height:0;align-self:center}
+.introduction-copy h3{font-family:Jakarta,sans-serif;font-size:26px;font-weight:600;margin:22px 0 10px;line-height:1.1}
+.introduction-copy>p{margin:0}
+.introduction-copy .about-lead{margin:12px 0 0!important;color:#d6d8d0!important}
+.introduction-copy h4{font-size:13px;font-weight:500;color:#8f968b;margin:20px 0 8px}
+.working-methods{height:184px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#737c6d transparent}
+.working-methods details{border-top:1px solid #ffffff24}
+.working-methods summary{display:flex;gap:16px;align-items:center;cursor:pointer;padding:12px 0;list-style:none;font-size:14px;line-height:1.4}
+.working-methods summary::-webkit-details-marker{display:none}
+.working-methods summary span{font-family:Jakarta,sans-serif;color:#949c8f;font-size:10px}
+.working-methods summary b{margin-left:auto;font-weight:400}
+.working-methods details[open] summary b{transform:rotate(45deg)}
+.working-methods details p{font-size:12px;line-height:1.7;color:#aeb6a4;margin:0 0 12px 30px}
+.intro-links{display:flex;gap:26px;margin-top:14px;font-size:12px}
+.intro-links a{padding-bottom:5px;border-bottom:1px solid #ffffff38}
+.desktop-home .visual-footer{padding:24px 8%;min-height:0;background:#181a1b;border-top:1px solid #ffffff12}
+.desktop-home .visual-footer>span{font-family:Anton,sans-serif;font-size:30px}
+@media(min-width:701px) and (max-height:740px){
+ .desktop-home .experience-page,.desktop-home .work-stage,.desktop-home .introduction-page{padding-top:94px;padding-bottom:30px}
+ .introduction-copy h2{font-size:48px}.introduction-copy h3{font-size:23px;margin:16px 0 8px}
+ .introduction-copy .intro-note{font-size:15px;line-height:1.65}.introduction-copy h4{margin-top:14px}
+ .working-methods{height:168px}.working-methods summary{padding:10px 0;font-size:13px}
+ .intro-links{margin-top:10px}
+}
+@media(max-width:1000px) and (min-width:701px){
+ .desktop-home .experience-page,.desktop-home .work-stage,.desktop-home .introduction-page{padding-left:6%;padding-right:6%}
+ .desktop-home .experience-grid{gap:16px}.desktop-home .experience-card{padding:20px}
+ .desktop-home .experience-identity{flex-wrap:wrap;gap:10px}.desktop-home .experience-card h3{font-size:25px}
+ .desktop-home .portal-deck{gap:8px}.desktop-home .box-front{padding:18px}
+ .desktop-home .box-meta{font-size:7px}.desktop-home .box-title{font-size:28px}.desktop-home .box-label{font-size:11px}
+ .desktop-home .introduction-page{grid-template-columns:40% 54%;gap:6%}
+}
+@media(max-width:700px){
+ .desktop-home .experience-page,.desktop-home .work-stage,.desktop-home .introduction-page{height:auto;min-height:100svh;padding:90px 7% 44px;gap:30px}
+ .desktop-home .experience-heading,.desktop-home .work-heading{display:block}
+ .desktop-home .experience-heading h2,.desktop-home .work-heading h2,.introduction-copy h2{font-size:48px}
+ .desktop-home .experience-heading>p,.desktop-home .work-heading>p{text-align:left;font-size:12px;margin-top:16px}
+ .desktop-home .experience-grid{grid-template-columns:1fr;height:auto;gap:18px}
+ .desktop-home .experience-card{min-height:300px;padding:26px}
+ .desktop-home .experience-card h3{font-size:30px;margin-top:20px}
+ .desktop-home .portal-deck{grid-template-columns:1fr;max-width:380px;gap:26px;padding:20px 0 0}
+ .desktop-home .introduction-page{grid-template-columns:1fr;gap:30px}
+ .introduction-page figure{height:320px;max-height:none}
+ .introduction-copy h3{margin-top:22px}.working-methods{height:auto;overflow:visible}
+ .intro-links{margin-top:24px}.desktop-home .webgl-host{top:34svh;left:8%;right:8%;bottom:22svh}
+}
+
+/* ===== revision-1: introduction re-layout + contact entry/dialog ===== */
+/* Photo and copy re-balanced: image keeps original colour, copy becomes a
+   single readable column (name → meta → lead → one note → contact). */
+.introduction-page{align-items:center}
+.introduction-page figure{height:min(100%,540px);max-height:540px;align-self:center}
+.introduction-copy{display:flex;flex-direction:column;align-items:flex-start;max-width:33em;font-size:17px}
+.intro-eyebrow{margin:0;font-family:Jakarta,sans-serif;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#98a091}
+.introduction-copy h2{font-family:Anton,"Arial Narrow",sans-serif;font-weight:400;font-size:clamp(56px,8svh,96px);line-height:.92;letter-spacing:-.02em;margin:6px 0 0}
+.intro-meta{margin:14px 0 0;font-size:14px;line-height:1.6;letter-spacing:.02em;color:#a6ad9f}
+.introduction-copy .about-lead{margin:18px 0 0!important;font-size:clamp(20px,1.5vw,22px);line-height:1.45;letter-spacing:-.005em;color:#e6e8dd!important}
+.intro-note{margin:16px 0 0;font-size:17px;line-height:1.7;max-width:32em;color:#b5bcae}
+.intro-contact{display:inline-flex;align-items:center;gap:10px;margin-top:28px;padding:12px 22px;background:transparent;border:1px solid #ffffff2e;border-radius:999px;color:#e6e8dd;font-size:14px;line-height:1;transition:border-color .18s,background .18s,color .18s}
+.intro-contact span{font-size:13px;color:#a9b0a4;transition:color .18s}
+.intro-contact:hover,.intro-contact:focus-visible{border-color:#c9dc9a;background:#ffffff0d;color:#f2f5e9}
+.intro-contact:hover span,.intro-contact:focus-visible span{color:#d2ec87}
+
+.contact-dialog{width:min(420px,92vw);max-width:100%;padding:0;border:1px solid #ffffff1f;border-radius:16px;background:#1b1d1e;color:#eef0e6;box-shadow:0 30px 90px #000000b8;overflow:hidden}
+.contact-dialog::backdrop{background:#070808c4;backdrop-filter:blur(6px)}
+.contact-body{padding:34px 30px 28px}
+.contact-body h2{font-family:Anton,"Arial Narrow",sans-serif;font-weight:400;font-size:44px;line-height:1;margin:8px 0 0;letter-spacing:-.01em}
+.contact-lead{margin:12px 0 20px;font-size:13px;line-height:1.7;color:#a9b0a4}
+.contact-list{list-style:none;margin:0;padding:0;border-top:1px solid #ffffff14}
+.contact-list li{display:flex;align-items:center;gap:14px;padding:14px 0;border-bottom:1px solid #ffffff14;font-size:12px}
+.contact-list span{width:44px;flex:none;color:#8f968b;letter-spacing:.04em}
+.contact-value{display:inline-flex;align-items:center;gap:10px;padding:0;background:none;border:0;color:#eef0e6;font-size:15px;letter-spacing:.02em}
+.contact-value em{font-style:normal;font-size:10px;letter-spacing:.06em;color:#8f968b;border:1px solid #ffffff24;border-radius:999px;padding:2px 8px}
+.contact-value:hover em,.contact-value:focus-visible em{color:#d2ec87;border-color:#d2ec87}
+.contact-status{margin:10px 0 0;min-height:16px;font-size:11px;color:#d2ec87}
+.contact-about{display:inline-block;margin-top:18px;font-size:11.5px;color:#9aa196;border-bottom:1px solid #ffffff26;padding-bottom:3px}
+.contact-about:hover{color:#eef0e6}
+.contact-close{position:absolute;top:12px;right:12px;display:grid;place-items:center;width:40px;height:40px;padding:0;line-height:1;background:transparent;border:1px solid #ffffff1f;border-radius:50%;color:#cfd4c9;cursor:pointer;z-index:2}
+.contact-close svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.contact-close:hover,.contact-close:focus-visible{border-color:#c9dc9a;color:#f2f5e9}
+@media(max-width:700px){
+ .introduction-page{align-items:stretch;row-gap:26px}
+ .introduction-page figure{height:min(56svh,380px);max-height:none}
+ .introduction-copy{max-width:none;font-size:16px}
+ .introduction-copy .intro-note{font-size:16px}
+ .introduction-copy .about-lead{font-size:clamp(19px,5vw,21px)}
+ .introduction-copy h2{font-size:clamp(52px,14vw,72px)}
+ .intro-contact{margin-top:22px}
+ .contact-dialog{width:min(400px,94vw);margin:auto}
+ .contact-body{padding:30px 22px 26px}
+ .contact-body h2{font-size:38px}
+ .contact-close{top:10px;right:10px;width:38px;height:38px}
+}
+
+
+/* ===== revision-7: all small copy sits under the TOOLBOX title, no implementation notes ===== */
+.desktop-home .work-heading{display:block}
+.desktop-home .work-title-block{gap:8px}
+.desktop-home .toolbox-note{margin:0;font-size:12.5px;line-height:1.6;letter-spacing:.02em;color:#9aa196;text-align:left}
+.desktop-home .toolbox-route{margin:2px 0 0;font-size:12.5px;line-height:1.6;color:#8f968b;text-align:left}
+.desktop-home .toolbox-route a{color:#b9c2ad;text-decoration:none;border-bottom:1px solid #ffffff26;padding-bottom:1px;transition:color .18s,border-color .18s}
+.desktop-home .toolbox-route a:hover,.desktop-home .toolbox-route a:focus-visible{color:#e6e8dd;border-color:#cfe08a}
+.desktop-home .toolbox-route a:focus-visible{outline:2px solid #cfe08a;outline-offset:3px}
+@media(max-width:700px){
+ .desktop-home .work-heading{display:block}
+ .desktop-home .toolbox-note{margin:12px 0 0;font-size:12.5px}
+ .desktop-home .toolbox-route{margin:5px 0 0;font-size:12.5px}
+}
+
+/* ===== revision-experience: leads under titles + compact editorial index ===== */
+/* Reference points (local posters, 2026-10-29): MotionSites vortex (left-aligned
+   title + note + work band), Recent S26 (small caps fields, large index numeral),
+   Reeoo Raycast (dark ground, lit subject), Tubik showreel (seated visual).
+   Layout logic only — no reference palette, imagery, copy or numbers. */
+
+/* 1. The one-line chapter note sits directly under the title, left-aligned. */
+.desktop-home .experience-heading{display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start;gap:14px}
+.desktop-home .experience-heading .experience-lead{margin:0;font-size:14px;line-height:1.7;color:var(--chapter-muted);text-align:left}
+
+/* 2. The chapter is as tall as its content: no full-viewport stretch, no empty cards. */
+.desktop-home .experience-page{height:auto;min-height:0;justify-content:flex-start;gap:30px;padding:96px 8% 76px}
+
+/* 3. Three compact editorial rows: numeral, real visual, copy, entry. */
+.experience-index{width:100%;border-top:1px solid #ffffff1a}
+.experience-row{display:grid;grid-template-columns:64px 76px minmax(0,1fr) auto;align-items:center;gap:clamp(18px,2.4vw,36px);padding:clamp(20px,3.2svh,30px) 6px;border-bottom:1px solid #ffffff1a;transition:background .18s var(--ease)}
+.experience-no{font-family:Anton,"Arial Narrow",sans-serif;font-size:clamp(34px,5svh,54px);line-height:1;color:#31362f;transition:color .18s var(--ease)}
+.experience-visual{position:relative;width:76px;height:76px;flex:none;border-radius:50%;overflow:hidden;background:#242823;box-shadow:0 12px 26px #0000004d;transition:transform .2s var(--ease),box-shadow .2s var(--ease)}
+.experience-visual>img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 28%}
+.experience-visual.bin-avatar{width:76px;height:76px}
+.experience-visual.experience-monogram{display:grid;place-items:center;background:#20251f;color:#b9c2ad;font-family:Jakarta,sans-serif;font-size:24px;letter-spacing:.05em}
+.experience-copy{min-width:0}
+.experience-kicker{display:block;font-family:Jakarta,sans-serif;font-size:10px;letter-spacing:.16em;color:#9aa196;transition:color .18s var(--ease)}
+.experience-row h3{margin:7px 0 0;font-size:clamp(24px,2.3vw,32px);font-weight:500;line-height:1.2;letter-spacing:-.01em;color:var(--chapter-ink)}
+.experience-meta{margin:8px 0 0;font-size:13px;line-height:1.6;color:#b4baac}
+.experience-meta time{font-family:Jakarta,sans-serif;color:#9aa196;letter-spacing:.02em}
+.experience-go{display:inline-flex;align-items:center;gap:9px;font-size:13px;color:#d2ec87;white-space:nowrap}
+.experience-go b{font-weight:400;font-size:17px;line-height:1;transition:transform .18s var(--ease)}
+.experience-row:hover,.experience-row:focus-visible{background:#ffffff08}
+.experience-row:hover .experience-no,.experience-row:focus-visible .experience-no{color:#d2ec87}
+.experience-row:hover .experience-kicker,.experience-row:focus-visible .experience-kicker{color:#c3cabd}
+.experience-row:hover .experience-visual,.experience-row:focus-visible .experience-visual{transform:scale(1.045);box-shadow:0 16px 34px #00000066}
+.experience-row:hover .experience-go b,.experience-row:focus-visible .experience-go b{transform:translateX(4px)}
+@media(prefers-reduced-motion:reduce){.experience-row,.experience-no,.experience-visual,.experience-kicker,.experience-go b{transition:none!important}.experience-row:hover .experience-visual,.experience-row:focus-visible .experience-visual{transform:none}}
+
+@media(min-width:701px) and (max-width:1000px){
+ .desktop-home .experience-page{padding-left:6%;padding-right:6%}
+ .experience-row{grid-template-columns:52px 64px minmax(0,1fr) auto;gap:18px}
+ .experience-visual,.experience-visual.bin-avatar{width:64px;height:64px}
+}
+@media(max-width:700px){
+ .desktop-home .experience-page{gap:24px;padding:84px 7% 48px}
+ .experience-row{grid-template-columns:44px 56px minmax(0,1fr);grid-template-rows:auto auto;gap:4px 14px;padding:16px 2px}
+ .experience-no{grid-row:1/3;align-self:center;font-size:26px}
+ .experience-visual,.experience-visual.bin-avatar{grid-row:1/3;align-self:center;width:56px;height:56px}
+ .experience-row h3{font-size:21px;margin-top:4px}
+ .experience-meta{font-size:12px;margin-top:3px}
+ .experience-go{grid-column:3;justify-self:start;font-size:12px;margin-top:4px}
+ .experience-go b{font-size:14px}
+}
+
+/* ===== revision-intro-2: one vertical rhythm for the introduction column =====
+   Groups: eyebrow → name → identity → lead → body → action. One explicit gap
+   per group boundary, one shared column width and line-height; the scattered
+   per-element margins above stop fighting. No copy was changed. */
+.introduction-page .introduction-copy{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:0;max-width:34em;font-size:16px}
+.introduction-copy .intro-eyebrow{margin:0;font-size:11px;line-height:1.4;letter-spacing:.16em}
+.introduction-copy h2{margin:14px 0 0;letter-spacing:-.02em;line-height:.92}
+.introduction-copy .intro-meta{margin:12px 0 0;font-size:14px;line-height:1.6;letter-spacing:.02em}
+.introduction-copy .about-lead{margin:30px 0 0!important;font-size:clamp(20px,1.5vw,22px);line-height:1.5;max-width:none;color:#e6e8dd!important}
+.introduction-copy .intro-note{margin:16px 0 0;font-size:16px;line-height:1.75;max-width:none;color:#b5bcae}
+.introduction-copy .intro-contact{margin:32px 0 0}
+
+/* Desktop: photo and copy share one optical centre line instead of stretching. */
+@media(min-width:701px){
+ .desktop-home .introduction-page{align-items:center}
+}
+
+/* Mobile: photo first, then the same group order, slightly tighter gaps. */
+@media(max-width:700px){
+ .introduction-page .introduction-copy{justify-content:flex-start;max-width:none}
+ .introduction-copy h2{margin-top:10px}
+ .introduction-copy .intro-meta{margin-top:10px}
+ .introduction-copy .about-lead{margin-top:22px!important;font-size:clamp(19px,5vw,21px)}
+ .introduction-copy .intro-note{margin-top:14px;line-height:1.7}
+ .introduction-copy .intro-contact{margin-top:26px}
+}
+
+/* ===== revision-intro-3: about column down to five elements =====
+   ABOUT ME / YHL / 广州·美术学 / two-line lead / contact — nothing else.
+   ~1:1 columns, copy capped at 420px, one vertical rhythm, no stretched paragraphs. */
+@media(min-width:701px){
+ .desktop-home .introduction-page{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6%}
+ .introduction-page .introduction-copy{max-width:420px;justify-self:center}
+}
+.introduction-copy .intro-eyebrow{margin:0;font-size:12px;line-height:1.4;letter-spacing:.18em}
+.introduction-copy h2{margin:10px 0 0;font-size:clamp(72px,6.4vw,88px);line-height:.94;letter-spacing:-.02em}
+.introduction-copy .intro-meta{margin:12px 0 0;font-size:14px;line-height:1.6;letter-spacing:.02em;color:#98a08f}
+.introduction-copy .about-lead{margin:32px 0 0!important;font-size:clamp(24px,1.9vw,28px)!important;line-height:1.42;max-width:none;color:#eef0e2!important}
+.introduction-copy .intro-contact{margin:28px 0 0}
+@media(max-width:700px){
+ .introduction-page .introduction-copy{max-width:420px}
+ .introduction-copy .about-lead{font-size:clamp(21px,5.4vw,24px)!important}
+}

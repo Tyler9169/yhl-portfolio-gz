@@ -1,0 +1,164 @@
+@media (min-width: 901px) {
+  .desktop-home #experience .experience-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 16px;
+  }
+  .desktop-home #experience .experience-heading h2 {
+    margin: 0;
+    font: 600 clamp(44px, 4.8vw, 76px)/1.12 "PingFang SC", sans-serif;
+    letter-spacing: -.055em;
+  }
+  .desktop-home #experience .experience-lead { margin: 0; white-space: nowrap; }
+  .desktop-home #experience .experience-row {
+    padding-block: clamp(12px, 2vh, 22px);
+    grid-template-columns: 64px minmax(0,1fr) 28px;
+  }
+  .desktop-home #experience .experience-visual { width: 60px; height: 60px; }
+  .experience-overview {
+    --accent: #cfec80;
+    --line: #3a3d33;
+    --muted: #b2b5a8;
+  }
+  .experience-overview .page-heading {
+    height: auto;
+    padding: 20px 0 24px;
+    margin: 0;
+    align-items: baseline;
+    justify-content: space-between;
+  }
+  .experience-overview .page-heading h1 {
+    font: 600 clamp(56px, 6vw, 92px)/1.06 "PingFang SC", sans-serif;
+    letter-spacing: -.065em;
+  }
+  .experience-list { margin: 0 0 16px; }
+  .experience-entry {
+    grid-template-columns: 176px minmax(0,1fr) minmax(240px,32%) 24px;
+    gap: 24px;
+    padding: 20px 0;
+  }
+  .experience-entry h2 { font-size: clamp(32px,3vw,48px); }
+  .experience-entry img { height: auto; }
+  .experience-entry p { line-height: 1.65; }
+  .record-section { margin: 32px 0 48px; }
+  .record-section > header { justify-content: flex-start; }
+  .record-section h2,.archive-title { font-size: clamp(36px,3.4vw,52px); }
+  .record-item { gap: clamp(24px,2.5vw,40px); border: 0; padding: 24px 0; }
+  .record-item + .record-item { border-top: 1px solid var(--line); }
+  .record-text { grid-template-columns: minmax(0,.66fr) minmax(0,1.34fr); }
+  .record-decisions > div { grid-template-columns: minmax(5em,max-content) minmax(0,1fr); gap: 16px; }
+  .record-decisions { display: grid; grid-template-columns: auto 1fr; column-gap: 16px; }
+  .record-decisions > div { grid-column: span 2; grid-template-columns: subgrid; margin: 4px 0; }
+  #account-panel { scroll-margin-top: 72px; }
+  #account-panel .archive-title { padding: 28px 0 8px; }
+  #account-panel .case-block { min-height: auto; padding: 40px 0; align-items: start; scroll-snap-align: none; }
+  #account-panel .case-main > h3 { font-size: clamp(26px,2.4vw,36px); margin: 0 0 16px; }
+}
+/* Portfolio cover alignment: preserve the complete artwork within equal frames. */
+.experience-overview .experience-entry > * { min-width: 0; }
+.experience-overview .experience-entry img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  object-position: center;
+  background: #10110e;
+}
+.experience-overview .experience-entry > span { white-space: nowrap; }
+.experience-overview .experience-entry > b { justify-self: end; }
+@media (min-width: 741px) and (max-width: 900px) {
+  .experience-overview .experience-entry {
+    grid-template-columns: 152px minmax(0,1fr) minmax(160px,28%) 24px;
+    gap: 16px;
+    padding-block: 24px;
+  }
+  .experience-overview .experience-entry h2 { font-size: 32px; }
+}
+@media (max-width: 740px) {
+  .experience-overview .experience-entry {
+    grid-template-columns: minmax(0,1fr) 24px;
+    gap: 16px;
+    padding-block: 24px;
+  }
+  .experience-overview .experience-entry > span { grid-column: 1 / -1; }
+  .experience-overview .experience-entry > div { grid-column: 1; grid-row: 2; }
+  .experience-overview .experience-entry > b { grid-column: 2; grid-row: 2; }
+  .experience-overview .experience-entry img { grid-column: 1 / -1; grid-row: 3; }
+}
+
+/* Project introductions use the saved account pages and the selected chef portrait. */
+.profile-intro {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+  align-items: center;
+  gap: clamp(24px,4vw,64px);
+  padding: clamp(24px,4vh,48px) 0;
+}
+.profile-intro .ah-copy { min-width: 0; }
+.profile-intro .ah-facts { display: flex; flex-wrap: wrap; gap: 16px 32px; }
+.profile-intro .ah-name-en { color: #d5bd87; }
+.profile-media { display: grid; justify-items: center; gap: 14px; }
+.profile-media figure { margin: 0; max-width: 100%; }
+.profile-media a { display: block; width: fit-content; max-width: 100%; margin: auto; }
+.profile-media img {
+  display: block; max-width: 100%; width: auto; height: auto;
+  max-height: clamp(300px,58vh,560px);
+}
+/* Clip the two Bilibili sidebars and retain each account header and first row. */
+body[data-native-case="intuition"] .profile-media {
+  width: min(100%, clamp(270px, calc(81svh - 244px), 540px));
+  justify-self: center;
+  justify-items: stretch;
+}
+body[data-native-case="intuition"] .profile-media a { width: 100%; }
+body[data-native-case="intuition"] .profile-snapshot {
+  display: block;
+  aspect-ratio: 1090 / 426;
+  overflow: hidden;
+}
+body[data-native-case="intuition"] .profile-snapshot img {
+  width: 125.14%;
+  max-width: none;
+  max-height: none;
+}
+body[data-native-case="intuition"] a[href*="youtube.com"] .profile-snapshot { aspect-ratio: 1342 / 600; }
+@media (max-width: 740px) {
+  body[data-native-case="intuition"] .profile-media { width: 100%; }
+}
+body[data-native-case="intuition"] a[href*="youtube.com"] .profile-snapshot img {
+  width: 100%;
+}
+.profile-snapshot { display: block; }
+.profile-links { display: flex; flex-wrap: wrap; gap: 12px 24px; margin-top: 18px; }
+.profile-links a,.profile-media a > span:last-child { color: #d5bd87; font-size: 15px; line-height: 1.5; }
+.profile-media a > span:last-child { display: block; margin-top: 6px; }
+.profile-intro a:hover,.profile-intro a:focus-visible { text-decoration: underline; }
+@media (max-width: 740px) {
+  .profile-intro { grid-template-columns: minmax(0,1fr); }
+  .profile-intro .ah-copy { order: 0; }
+  .profile-intro .ah-name-en { font-size: clamp(30px,8vw,52px); }
+}
+
+body[data-native-case] main { padding-top: 0; }
+.case-cover {
+  box-sizing: border-box;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  padding-top: 20px;
+}
+.case-cover .native-case-heading { flex: 1; display: grid; }
+.case-cover .profile-intro { width: 100%; box-sizing: border-box; }
+@media (min-width: 701px) {
+  body[data-native-case] .site-nav { height: 54px; box-sizing: border-box; }
+  .case-cover { min-height: calc(100svh - 54px); }
+}
+body[data-native-case="bin"] .profile-snapshot img {
+  width: min(100%, clamp(300px, 58vh, 560px));
+  aspect-ratio: 772 / 780;
+  object-fit: cover;
+  object-position: center top;
+  background: #262521;
+}

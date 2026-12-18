@@ -1,0 +1,117 @@
+@media(min-width:1024px){.hero-type{left:5%;right:5%;font-size:clamp(70px,8.7vw,154px);letter-spacing:-.065em;align-items:baseline}.hero-note,.hero-right{bottom:154px}.hero-note p,.hero-right p{font-size:clamp(22px,1.8vw,32px);line-height:1.5;margin-top:24px;margin-bottom:0}.hero-right .micro,.hero-note .micro{line-height:1.4}.hero-right{right:5%}.hero-note{left:5%}.hero-right .round-link{position:absolute;right:0;top:155px}.hero-note .quiet{position:absolute;left:0;top:155px}}
+
+.desktop-home .hero-stage{background:#080909}.desktop-home .scene-caption,.desktop-home .float-words{color:#c4bccf}.desktop-home .creator-stage{background:#181b18;color:#e5e8df;border-radius:0}.desktop-home .creator-intro p,.desktop-home .creator-list small,.desktop-home .creator-list a>span{color:#adb7a5}.desktop-home .creator-list a{border-color:#3d4539}
+
+/* One title baseline with room for the central portrait */
+.desktop-home .hero-type{left:4%;right:4%;top:112px;display:grid;grid-template-columns:30% 40% 30%;align-items:baseline;font-size:clamp(72px,8.4vw,150px);line-height:1.1;letter-spacing:-.055em}
+.desktop-home .hero-type>span:first-child{grid-column:1;justify-self:start}
+.desktop-home .hero-type .hero-name-cn{grid-column:3;justify-self:end;font-family:Local,"PingFang SC",sans-serif;font-weight:400;font-size:.88em;letter-spacing:.04em;margin-right:-.04em}
+
+.desktop-home .mast .brand span{font-size:13px;letter-spacing:.08em;color:#c5c6bf}.desktop-home .scene-bottom{justify-content:flex-end;gap:48px}
+
+/* Keep the portrait stage full bleed throughout the scroll transition. */
+.desktop-home .hero-pin{height:100svh;min-height:0}
+.desktop-home .hero-frame{border-radius:0}
+
+/* Retreat the original foreground without shrinking the full-screen background. */
+.desktop-home .hero-content{position:absolute;inset:0;transform-origin:center}
+
+/* No frame line and no scroll shrink: the hero is static, and the portrait
+   dissolves into the page background across the bottom fifth of the screen
+   instead of ending on a hard horizontal cut. */
+.desktop-home .hero-content::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22svh;background:linear-gradient(to bottom,#08090900 0%,#08090959 40%,#080909cc 72%,#080909 90%,#080909 100%);pointer-events:none;z-index:2}
+
+/* Compact section heading; stable columns in both resting and interactive states. */
+.desktop-home .creator-stage{grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:8%;align-items:start}
+.desktop-home .creator-intro{padding-top:30px}
+.desktop-home .creator-intro h2{font-size:clamp(30px,3.2vw,48px);margin:22px 0 0;line-height:1.25}
+.desktop-home .creator-list a{grid-template-columns:minmax(0,1fr) auto;column-gap:24px;row-gap:14px;align-items:baseline;transition:color .2s var(--ease)}
+.desktop-home .creator-list a:hover,.desktop-home .creator-list a:focus-visible{padding-left:0;color:var(--lime)}
+.desktop-home .creator-list small{grid-column:1/-1}
+.desktop-home .creator-list strong{grid-column:1;line-height:1.35}
+.desktop-home .creator-list a>span{position:static;grid-column:2;grid-row:2;justify-self:end;white-space:nowrap}
+@media(max-width:700px){.desktop-home .creator-stage{grid-template-columns:1fr;gap:36px;padding:64px 6%}.desktop-home .creator-intro{padding-top:0}.desktop-home .creator-intro h2{margin-top:16px}.desktop-home .creator-list strong{font-size:28px}.desktop-home .creator-list a{column-gap:16px}}
+@media(prefers-reduced-motion:reduce){.desktop-home .creator-list a{transition:none}}
+
+/* Keep the portrait controls available by keyboard without visible corner copy. */
+.desktop-home .scene-keyboard-controls{position:absolute;inset:auto;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.desktop-home .scene-keyboard-controls:focus-within{left:24px;bottom:24px;width:auto;height:auto;clip-path:none;overflow:visible;background:#101111;padding:12px 18px;border:1px solid #686b64}
+.desktop-home .float-a{left:5%;top:54%;width:190px;padding:22px}
+.desktop-home .float-b{right:5%;top:58%;width:205px;padding:22px}
+.desktop-home .floating strong{font-size:25px;margin:20px 0}
+.desktop-home .float-photo{right:7%;top:13%;width:125px}
+.desktop-home .float-photo img{height:130px}
+.desktop-home .float-photo span{font-size:6px}
+/* Three distinct folders, using the site's existing paper, lime and violet palette. */
+.desktop-home .work-stage{padding:80px 6% 72px}
+.desktop-home .work-heading{display:flex;align-items:baseline;justify-content:space-between;gap:28px}
+.desktop-home .work-heading h2{font-size:clamp(30px,3.2vw,48px);line-height:1.3;letter-spacing:-.04em}
+.desktop-home .work-heading>p{margin:0;align-self:auto;font-size:13px}
+.desktop-home .portal-deck{gap:28px;margin-top:42px;padding:24px 0 0;align-items:stretch}
+.desktop-home .portal{border:0;border-radius:0;background:none;overflow:visible;box-shadow:none}
+.desktop-home .portal-folder{position:relative;border-radius:0 14px 14px 14px;background:#e4e3dc;color:#242820;box-shadow:inset 0 0 0 1px #ffffff26}
+.desktop-home .folder-tab{position:absolute;left:0;top:-23px;height:24px;min-width:112px;padding:7px 18px 0;border-radius:9px 9px 0 0;background:#e4e3dc;font-size:11px;line-height:16px}
+.desktop-home .portal-a .portal-folder,.desktop-home .portal-a .folder-tab{background:#d2ec87}
+.desktop-home .portal-b .portal-folder,.desktop-home .portal-b .folder-tab{background:#bca5ef}
+.desktop-home .folder-art{height:220px;position:relative;overflow:hidden;margin:0 22px;border-bottom:1px solid #24282040}
+.desktop-home .portal-label{padding:22px}
+.desktop-home .portal-label h3{margin:0 0 12px;font-size:28px;font-weight:500;line-height:1.35}
+.desktop-home .portal-label p{margin:0;color:#414638;font-size:12px;line-height:1.8}
+.desktop-home .folder-work img{height:190px;position:absolute;bottom:0;right:5px;max-width:60%;object-fit:contain}
+.desktop-home .paper-sheet{position:absolute;top:38px;left:12px;padding:20px 28px;background:#f7f6ef;border:1px solid #b7b9ab;transform:rotate(-8deg);font-size:19px;line-height:1.7}
+.desktop-home .folder-tools{display:flex;align-items:center;justify-content:center;gap:10px}
+.desktop-home .folder-tools>span{writing-mode:vertical-rl;padding:22px 12px;border:1px solid #53652b;background:#ffffff35;border-radius:5px;font-size:19px;letter-spacing:.12em}
+.desktop-home .folder-tools>span:nth-child(2){margin-top:24px}
+.desktop-home .folder-tools>span:nth-child(3){margin-top:-14px}
+.desktop-home .folder-research{display:flex;align-items:center;justify-content:center;gap:12px}
+.desktop-home .folder-research>span{position:relative;z-index:1;background:#d8c9f3;border:1px solid #6e5b8d;border-radius:50%;width:70px;height:70px;display:grid;place-items:center;font-size:17px}
+.desktop-home .folder-research>span:nth-child(2){margin-top:60px}
+.desktop-home .folder-research i{position:absolute;left:15%;right:15%;top:50%;height:1px;background:#6e5b8d;transform:rotate(12deg)}
+.desktop-home .portal:hover,.desktop-home .portal:focus-visible{box-shadow:none}
+.desktop-home .portal:hover h3,.desktop-home .portal:focus-visible h3{text-decoration:underline;text-underline-offset:7px;text-decoration-thickness:1px}
+@media(max-width:900px){.desktop-home .portal-deck{gap:18px}.desktop-home .folder-art{margin:0 16px;height:190px}.desktop-home .folder-research{gap:5px}.desktop-home .folder-research>span{width:52px;height:52px;font-size:14px}.desktop-home .folder-tools{gap:6px}.desktop-home .folder-tools>span{font-size:16px;padding:18px 9px}}
+@media(max-width:700px){.desktop-home .work-heading{display:block}.desktop-home .work-heading>p{margin-top:16px}.desktop-home .portal-deck{grid-template-columns:1fr;gap:48px}.desktop-home .portal{transform:none!important}.desktop-home .folder-art{height:200px}.desktop-home .float-a{left:3%;top:56%;width:135px;padding:15px}.desktop-home .float-b{right:3%;top:63%;width:140px;padding:15px}.desktop-home .floating strong{font-size:18px;margin:15px 0}.desktop-home .float-photo{right:4%;top:14%;width:95px}.desktop-home .float-photo img{height:98px}}
+
+/* ===== static home: the three cards are part of the first screen =====
+   They used to fade in while the hero shrank on scroll. With the pin gone the
+   cards are painted from the start, sized and placed in the free bands around
+   the centred title, the portrait column and the introduction block. */
+.desktop-home .floating{opacity:1;visibility:visible;display:block}
+/* Cards live in the band between the title baseline and the YHL name block,
+   which starts at 54svh. They are sized to fit that band with a clear gap, so
+   the name and the introduction stay fully readable. */
+.desktop-home .float-a{left:3.5%;top:calc(8svh + clamp(70px,min(12.4vw,26svh),220px) + 16px);width:clamp(140px,10.2vw,166px);padding:10px 12px 11px;border-radius:9px}
+.desktop-home .float-b{right:3.5%;top:calc(8svh + clamp(70px,min(12.4vw,26svh),220px) + 20px);width:clamp(146px,10.4vw,170px);padding:10px 12px 11px;border-radius:9px}
+.desktop-home .floating strong{font-size:clamp(14.5px,1vw,16.5px);line-height:1.22;margin:8px 0}
+.desktop-home .floating .micro{font-size:8px;line-height:1.35;letter-spacing:.04em}
+.desktop-home .floating>span:last-child{font-size:9.5px;line-height:1.4}
+/* Photo card clears the right card by at least 12px (see offset below). */
+.desktop-home .float-photo{right:5.5%;top:calc(8svh + clamp(70px,min(12.4vw,26svh),220px) + 146px);width:clamp(104px,7.6vw,124px);padding:6px}
+.desktop-home .float-photo img{height:clamp(82px,9.4svh,112px)}
+
+/* short desktop viewports: same compact scale, slightly tighter offsets */
+@media(max-height:800px) and (min-width:701px){
+ .desktop-home .float-a,.desktop-home .float-b{padding:9px 11px 10px}
+ .desktop-home .floating strong{font-size:14.5px;margin:8px 0}
+ .desktop-home .float-photo{top:calc(8svh + clamp(70px,min(12.4vw,26svh),220px) + 140px);width:104px}
+ .desktop-home .float-photo img{height:80px}
+}
+
+/* 390-wide and other phones: the two text cards sit side by side in the empty
+   band between the title baseline (12svh + 13.2vw, about 150px) and the top of
+   the head (about 310px), so neither the face nor the introduction is covered.
+   The photo card stays off on phones. */
+@media(max-width:700px){
+ .desktop-home .float-a{left:6%;top:calc(12svh + 13.2vw + 12px);width:clamp(104px,29vw,126px);padding:10px 11px;border-radius:8px}
+ .desktop-home .float-b{right:6%;top:calc(12svh + 13.2vw + 12px);width:clamp(104px,29vw,126px);padding:10px 11px;border-radius:8px}
+ .desktop-home .floating strong{font-size:13.5px;line-height:1.22;margin:7px 0}
+ .desktop-home .floating .micro{font-size:7.5px;line-height:1.3}
+ .desktop-home .floating>span:last-child{font-size:9px;line-height:1.35}
+ .desktop-home .float-photo{display:none}
+ .desktop-home .hero-content::after{height:18svh}
+ /* On phones the portrait host stops well above the page bottom
+    (bottom:22svh), so the hero-bottom gradient never reaches it and the
+    figure used to end on a hard horizontal cut. Fade the host's own lower
+    edge instead - the mask only affects the canvas, never the copy. */
+ .desktop-home .webgl-host{-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 58%,transparent 100%);mask-image:linear-gradient(to bottom,#000 0%,#000 58%,transparent 100%)}
+}

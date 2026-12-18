@@ -1,0 +1,1 @@
+document.getElementById("open-radar").onclick=()=>window.open("https://wild-ai-topic-radar.yefengtage614.chatgpt.site","_blank","noopener");document.getElementById("open-studio").onclick=()=>{render();window.scrollTo(0,0)};
