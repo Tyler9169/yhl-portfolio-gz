@@ -4,6 +4,30 @@
  // also runs on the portfolio page, where neither element exists.
  const title=document.querySelector('.hero-type'),letters=[...document.querySelectorAll('.hero-title-replay i')],portrait=document.querySelector('.webgl-host');
  if(document.querySelector('.yhl-cursor'))return; // one instance only, even if the script is included twice
+ const intro=document.querySelector('.hero-note.home-introduction');
+ const glyphs=[];
+ if(intro){
+  intro.querySelectorAll('h2 span,.intro-practice').forEach(block=>{
+   for(const node of [...block.childNodes]){
+    if(node.nodeType!==Node.TEXT_NODE)continue;
+    const fragment=document.createDocumentFragment();
+    for(const char of node.data){
+     if(/\s/.test(char)){fragment.append(char);continue;}
+     const glyph=document.createElement('i');
+     glyph.textContent=char;
+     glyph.style.setProperty('--letter',glyphs.length/3);
+     glyphs.push(glyph);
+     fragment.append(glyph);
+    }
+    node.replaceWith(fragment);
+   }
+  });
+  const replay=document.createElement('button');
+  replay.type='button';
+  replay.className='intro-replay';
+  replay.setAttribute('aria-label','重播个人介绍和标题动效');
+  intro.append(replay);
+ }
  // Real targets for the 44px state: form controls plus anything exposed as a control to
  // assistive tech. Nothing here matches a bare container, so blank space stays at 26px.
  const TARGETS='a[href],button,summary,select,textarea,input,label[for],[role="button"],[role="link"],[role="tab"],[role="radio"],[role="checkbox"],[role="switch"],[role="menuitem"],[role="option"],[contenteditable="true"]';
@@ -33,7 +57,24 @@
  const restack=()=>{if(!canPopover)return;try{cursor.hidePopover()}catch{}try{cursor.showPopover()}catch{}};
  const dialogObs=new MutationObserver(muts=>{for(const m of muts)if(m.target.hasAttribute('open'))restack();});
  document.querySelectorAll('dialog').forEach(d=>{dialogObs.observe(d,{attributes:true,attributeFilter:['open']});d.addEventListener('close',restack);});
- function clearLetters(){letters.forEach(l=>{l.style.removeProperty('--lift');l.style.removeProperty('--magnify');l.style.removeProperty('--letter-color');});}
+ let current=[];
+ function clearLetters(){current.forEach(l=>{l.style.removeProperty('--lift');l.style.removeProperty('--magnify');l.style.removeProperty('--letter-color');});current=[];}
+ function animateLetters(group){
+  if(current!==group){clearLetters();current=group;}
+  const weights=group.map(l=>{
+   const r=l.getBoundingClientRect();
+   const dx=Math.abs(x-r.left-r.width/2);
+   if(group===letters)return [Math.max(0,1-dx/140),12];
+   const dy=Math.max(0,Math.abs(y-r.top-r.height/2)-r.height*.45);
+   return [Math.max(0,1-Math.hypot(dx/Math.min(95,r.height*2.3),dy/(r.height*.65))),Math.min(10,r.height*.16)];
+  });
+  group.forEach((l,i)=>{
+   const [weight,lift]=weights[i];
+   l.style.setProperty('--lift',-lift*weight+'px');
+   l.style.setProperty('--magnify',1+.12*weight);
+   l.style.setProperty('--letter-color',weight>.65?'#d2ec87':'inherit');
+  });
+ }
  // Exactly the pointer position on both layers — no lag, so there is no second copy to
  // smear behind the box and nothing to leave a ghost when the frame scales.
  function place(){placeRaf=0;const t='translate3d('+x+'px,'+y+'px,0)';for(const l of layers)l.style.transform=t;}
@@ -47,6 +88,7 @@
   // elements inside the dialog can register as links; title/portrait never fire.
   const modal=document.querySelector('dialog[open]');
   const el=document.elementFromPoint(x,y);
+  const overIntro=!modal&&intro&&intro.contains(el);
   let overTitle=false,overPortrait=false,nx=0,ny=0;
   if(!modal){
    if(title){
@@ -55,15 +97,17 @@
    }
    // Portrait hover is a raycast against the drawn points, never its bounding box,
    // so the empty area around the figure cannot enlarge the frame.
-   if(portrait&&!overTitle&&typeof window.yhlPortraitHitTest==='function'){
+   if(portrait&&!overTitle&&!overIntro&&typeof window.yhlPortraitHitTest==='function'){
     const pr=portrait.getBoundingClientRect();
     if(pr.width>0&&pr.height>0){nx=(x-pr.left)/pr.width;ny=(y-pr.top)/pr.height;overPortrait=window.yhlPortraitHitTest(x,y);}
    }
   }
   const hit=el&&el.closest&&el.closest(TARGETS);
   const overLink=!!hit&&(!modal||modal.contains(hit));
-  cursor.dataset.mode=overTitle?'title':overPortrait?'portrait':overLink?'link':'idle';
-  if(overTitle){letters.forEach(l=>{const r=l.getBoundingClientRect();const proximity=Math.max(0,1-Math.abs(x-r.left-r.width/2)/140);l.style.setProperty('--lift',`${-12*proximity}px`);l.style.setProperty('--magnify',1+.12*proximity);l.style.setProperty('--letter-color',proximity>.65?'#d2ec87':'inherit');});}else clearLetters();
+  cursor.dataset.mode=overTitle||overIntro?'title':overPortrait?'portrait':overLink?'link':'idle';
+  if(overTitle)animateLetters(letters);
+  else if(overIntro)animateLetters(glyphs);
+  else if(current.length)clearLetters();
   if(portrait)window.dispatchEvent(new CustomEvent('yhl-portrait-hover',{detail:{active:overPortrait,nx,ny}}));
  }
  function scheduleHover(){if(!hoverRaf)hoverRaf=requestAnimationFrame(updateHover);}

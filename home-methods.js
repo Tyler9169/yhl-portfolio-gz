@@ -61,6 +61,7 @@ document.querySelectorAll('.working-methods summary').forEach(summary => {
     title.classList.add('is-entering');
   }
   title.addEventListener('click', reveal);
+  document.querySelector('.intro-replay')?.addEventListener('click', reveal);
   window.addEventListener('axing-intro-start', reveal);
   window.addEventListener('axing-intro-end', () => title.classList.remove('is-entering')); 
   window.addEventListener('pageshow', () => {

@@ -31,11 +31,22 @@
 @keyframes yhl-spin-in{from{rotate:0deg}to{rotate:-360deg}}
 /* No hidden work while the cursor is faded out; resumes mid-cycle on re-enter. */
 .yhl-cursor:not(.is-visible) .yhl-frame{animation-play-state:paused}
-.hero-title-replay i{translate:0 var(--lift,0px);scale:var(--magnify,1);color:var(--letter-color,inherit);transition:translate 220ms cubic-bezier(.22,1,.36,1),scale 220ms cubic-bezier(.22,1,.36,1),color 220ms}
+.hero-title-replay i,.home-introduction i{translate:0 var(--lift,0px);scale:var(--magnify,1);color:var(--letter-color,inherit);transition:translate 220ms cubic-bezier(.22,1,.36,1),scale 220ms cubic-bezier(.22,1,.36,1),color 220ms}
 /* Hide the system pointer everywhere while the custom frame is live, so scrolling over
    a new element can never flash the arrow back on top of the frame. */
 @media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){body.has-yhl-cursor,body.has-yhl-cursor *{cursor:none!important}}
-@media(hover:none),(pointer:coarse),(prefers-reduced-motion:reduce){.yhl-cursor{display:none}.hero-title-replay i{translate:none;scale:1}}
+@media(hover:none),(pointer:coarse),(prefers-reduced-motion:reduce){.yhl-cursor{display:none}.hero-title-replay i,.home-introduction i{translate:none;scale:1}}
 /* Without Popover API support the cursor cannot reach the dialog's top layer;
    restore the system pointer over open dialogs instead of hiding it. */
 .yhl-no-popover dialog[open]{cursor:auto}
+
+.home-introduction i{display:inline-block;font-style:normal;transform-origin:50% 100%}
+.home-introduction .intro-replay{position:absolute;inset:0;width:100%;height:100%;background:transparent;border:0;padding:0;pointer-events:auto;cursor:pointer}
+.intro-replay:focus-visible{outline:2px solid #d2ec87;outline-offset:5px}
+@media(prefers-reduced-motion:no-preference){
+ .hero-type:has(.hero-title-replay.is-entering) + .home-introduction i{
+  animation:yhl-type-settle 850ms cubic-bezier(.22,1,.36,1) both;
+  animation-delay:calc(var(--letter)*28ms)
+ }
+}
+@media(prefers-reduced-motion:reduce){.intro-replay{display:none}.home-introduction i{transition:none}}
